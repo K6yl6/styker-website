@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styker | Premium Laptop Stickers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Nosifer&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base SpaceX-inspired Dark Theme */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .logo-container {
+            background-color: #ffffff;
+            border-radius: 50% / 40%; 
+            padding: 15px 30px;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .logo-text {
+            font-family: 'Nosifer', display;
+            color: #000000;
+            font-size: 26px;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .logo-tm {
+            color: #000000;
+            font-size: 12px;
+            font-weight: 800;
+            margin-left: 5px;
+            margin-top: 2px;
+        }
+
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: #aaaaaa; }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-links button:hover { color: #aaaaaa; }
+        
+        .nav-links button.active {
+            border-bottom: 2px solid #ffffff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 10vw;
+            background: radial-gradient(circle at right, #1a1a1a, #000000); 
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            line-height: 1.1;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cccccc;
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+        
+        .btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* Sticker Gallery Grid */
+        .gallery-section { padding: 80px 50px; min-height: 50vh; }
+        .gallery-section h2 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .grid img {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+            background-color: #111;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .grid img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        /* NEW: Scroll-Triggered Timeline Section */
+        .how-it-works {
+            padding: 100px 50px;
+            background-color: #0a0a0a;
+            border-top: 1px solid #222;
+        }
+
+        .how-it-works h2 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            padding: 20px 0;
+        }
+
+        .timeline-bg-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50px;
+            width: 4px;
+            background: #222;
+            z-index: 1;
+        }
+
+        .timeline-fill-line {
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 4px;
+            background: #ffffff;
+            height: 0%;
+            z-index: 2;
+            box-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+            opacity: 0.3;
+            transform: translateX(-20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .timeline-step.active-step {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .step-bubble {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #444;
+            color: #555;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 800;
+            margin-left: 27px;
+            flex-shrink: 0;
+            transition: all 0.4s ease;
+        }
+
+        .step-bubble.active {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+            transform: scale(1.1);
+        }
+
+        .step-content {
+            margin-left: 40px;
+            background: #111;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            flex-grow: 1;
+        }
+
+        .step-content h3 {
+            color: #ffffff;
+            margin: 0 0 15px 0;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .step-content p {
+            color: #aaaaaa;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Footer & Socials */
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+            background-color: #000000;
+            border-top: 1px solid #222;
+        }
+
+        .contact-info {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        .contact-info .main-contact {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .contact-info .main-contact:hover {
+            color: #aaaaaa;
+            border-color: #aaaaaa;
+        }
+
+        .social-links {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #aaaaaa;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 8px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover { color: #aaaaaa; }
+
+        .affiliate-box {
+            margin-top: 50px;
+            padding: 25px 30px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            display: inline-block;
+            background-color: #0a0a0a;
+            max-width: 500px;
+        }
+
+        .affiliate-box strong {
+            color: #ffffff;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-box p {
+            color: #aaaaaa;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 10px 0 0 0;
+        }
+
+        .designer {
+            color: #444444;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 50px;
+        }
+
+        /* =========================================
+           UPDATED: Mobile adjustments for all sections
+           ========================================= */
+        @media (max-width: 768px) {
+            /* Header adjustments */
+            header { flex-direction: column; padding: 15px 20px; gap: 15px; }
+            .nav-links { gap: 15px; justify-content: center; width: 100%; flex-wrap: wrap; }
+            .logo-container { padding: 10px 20px; transform: scale(0.9); }
+            
+            /* Hero adjustments */
+            .hero { padding: 0 20px; text-align: center; align-items: center; }
+            .hero h1 { font-size: 40px; margin-top: 100px; } /* Margin added to clear stacked header */
+            .hero p { font-size: 16px; margin-bottom: 30px; }
+            
+            /* Gallery adjustments */
+            .gallery-section { padding: 60px 20px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+            
+            /* Timeline and Sections adjustments */
+            .how-it-works { padding: 60px 20px; }
+            .timeline-bg-line, .timeline-fill-line { left: 20px; }
+            .step-bubble { margin-left: -3px; width: 40px; height: 40px; font-size: 16px; }
+            .step-content { margin-left: 20px; padding: 20px; }
+            
+            /* Footer adjustments */
+            .social-links { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+            .social-links a { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <h1 class="logo-text">Styker</h1>
+            <span class="logo-tm">tm</span>
+        </div>
+        <nav class="nav-links">
+            <button id="btn-full" class="active">Full Skins</button>
+            <button id="btn-small">Tiny Decals</button>
+            <a href="#how-it-works">How to Order</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Making Laptops<br>Multiplanetary</h1>
+        <p>Premium, high-resolution 4K vinyl stickers designed to upgrade your hardware. Waterproof, scratch-resistant, and built to last.</p>
+        <a href="#gallery" class="btn">Explore Collection &rarr;</a>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <h2 id="gallery-title">Full Length Skins</h2>
+        <div class="grid" id="sticker-grid"></div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <h2>How To Order</h2>
+        <div class="timeline-container" id="timeline">
+            <div class="timeline-bg-line"></div>
+            <div class="timeline-fill-line" id="timeline-fill"></div>
+
+            <div class="timeline-step">
+                <div class="step-bubble">1</div>
+                <div class="step-content">
+                    <h3>Select Your Design</h3>
+                    <p>Browse our wide range of available designs in the galleries above. Find something that matches your aesthetic? Just take a quick screenshot.</p>
+                </div>
+            </div>
+
+            <div class="timeline-step">
+                <div class="step-bubble">2</div>
+                <div class="step-content">
+                    <h3>Custom Requests</h3>
+                    <p>Have a personal request? You can send us inspiration from sources like Pinterest or Google. Just because a design isn't listed here doesn't mean we don't have it!</p>
+                </div>
+            </div>
+
+            <div class="timeline-step">
+                <div class="step-bubble">3</div>
+                <div class="step-content">
+                    <h3>Place Your Order</h3>
+                    <p>Send your screenshots or custom images directly to us. We will confirm the details, ensure it's high-res, and get it printed for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contact-info">
+            Ready to order? Call or WhatsApp us to get started:<br>
+            <a href="https://wa.me/233207356881" target="_blank" class="main-contact">020 735 6881</a>
+        </div>
+        
+        <div class="social-links">
+            Or message us on: 
+            <a href="https://instagram.com/sefa.ephraim" target="_blank">Instagram (@sefa.ephraim)</a> &bull; 
+            <a href="https://snapchat.com/add/sefa.ephraim" target="_blank">Snapchat (@sefa.ephraim)</a>
+        </div>
+
+        <div class="affiliate-box">
+            <strong>Become a Styker Affiliate</strong>
+            <p>Want to earn money by referring friends? Reach out to us on any platform to learn how you can join our affiliate program!</p>
+        </div>
+
+        <div class="designer">
+            Designed by Cyberverx
+        </div>
+    </footer>
+
+    <script>
+        const grid = document.getElementById('sticker-grid');
+        const galleryTitle = document.getElementById('gallery-title');
+        const btnFull = document.getElementById('btn-full');
+        const btnSmall = document.getElementById('btn-small');
+
+        function loadGallery(folderName, prefix, count, title) {
+            grid.innerHTML = ''; 
+            galleryTitle.innerText = title;
+
+            btnFull.classList.remove('active');
+            btnSmall.classList.remove('active');
+            if (folderName === 'full') {
+                btnFull.classList.add('active');
+            } else {
+                btnSmall.classList.add('active');
+            }
+
+            for (let i = 1; i <= count; i++) {
+                const img = document.createElement('img');
+                
+                img.src = `images/${folderName}/${prefix}${i}.jpg`;
+                img.alt = `Styker ${title} ${i}`;
+                img.loading = "lazy"; 
+                
+                if (folderName === 'full') {
+                    img.style.aspectRatio = "16 / 9";
+                } else {
+                    img.style.aspectRatio = "1 / 1";
+                }
+                
+                img.onerror = function() {
+                    this.src = `https://via.placeholder.com/400x225/111111/ffffff?text=${prefix}+${i}`;
+                };
+
+                grid.appendChild(img);
+            }
+        }
+
+        btnFull.addEventListener('click', () => { loadGallery('full', 'full', 99, 'Full Length Skins'); });
+        btnSmall.addEventListener('click', () => { loadGallery('small', 'small', 47, 'Tiny Decals'); });
+        loadGallery('full', 'full', 99, 'Full Length Skins');
+
+
+        window.addEventListener('scroll', () => {
+            const timeline = document.getElementById('timeline');
+            const fillLine = document.getElementById('timeline-fill');
+            const steps = document.querySelectorAll('.timeline-step');
+            
+            const rect = timeline.getBoundingClientRect();
+            
+            const screenTriggerPoint = window.innerHeight * 0.6;
+            let scrollPercentage = (screenTriggerPoint - rect.top) / rect.height;
+            
+            scrollPercentage = Math.max(0, Math.min(1, scrollPercentage));
+            
+            fillLine.style.height = `${scrollPercentage * 100}%`;
+
+            steps.forEach((step) => {
+                const stepRect = step.getBoundingClientRect();
+                const bubble = step.querySelector('.step-bubble');
+                
+                if (stepRect.top < screenTriggerPoint) {
+                    bubble.classList.add('active');
+                    step.classList.add('active-step');
+                } else {
+                    bubble.classList.remove('active');
+                    step.classList.remove('active-step');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
